@@ -74,7 +74,7 @@ Use `https://relay.example.com:8443/derpmap.json` with the default shared-server
 - The container health check checks the local TCP listener. Verify public TLS, the map URL, and a relayed connection from outside the VPS before sharing the endpoint.
 - When upgrading, select a reviewed image tag or digest, pull it, and recreate the service with the same Compose files and state volume. Keep the previous version handy in case you need to roll back.
 
-[Upstream DERP deployment and maintenance guidance](https://github.com/tailscale/tailscale/blob/v1.104.7/cmd/derper/README.md)
+[Upstream DERP deployment and maintenance guidance](https://github.com/tailscale/tailscale/blob/v1.106.4/cmd/derper/README.md)
 
 ## Build and publish the image
 

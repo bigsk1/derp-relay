@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.5-alpine3.25@sha256:0b07b382df676c9676f48b3a675e0bf1b7fdd9b99d359351f2358fe9244d6eeb AS build
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -7,11 +7,11 @@ ENV GOTOOLCHAIN=local
 RUN --mount=type=cache,target=/go/pkg/mod <<'SH'
 set -eu
 go telemetry off
-go mod download -json tailscale.com@v1.104.7 > /tmp/upstream.json
-grep -F '"Sum": "h1:YqImcXyNIe25x7Qwei8PgbtkjFd3pKed9cFY0Flkitc="' /tmp/upstream.json
-grep -F '"GoModSum": "h1:pNl682NgUoac2/Um3khv8pduX3D1YPBZTL067+zo8wY="' /tmp/upstream.json
+go mod download -json tailscale.com@v1.106.4 > /tmp/upstream.json
+grep -F '"Sum": "h1:ovVFRX+0ftg1mEtfiA6ZO+M3U5UGbQmZE7M9mgA4L7M="' /tmp/upstream.json
+grep -F '"GoModSum": "h1:6EuGRqNJEPb8kqgFOFPWRc+/kOBZBMjOl/ita8NATWo="' /tmp/upstream.json
 mkdir /src
-cp -R /go/pkg/mod/tailscale.com@v1.104.7/. /src/
+cp -R /go/pkg/mod/tailscale.com@v1.106.4/. /src/
 chmod u+w /src/cmd/derper /src/cmd/derper/derper.go
 SH
 
@@ -32,7 +32,7 @@ CGO_ENABLED=0 GOOS="$TARGETOS" GOARCH="$TARGETARCH" \
 test -s /etc/ssl/certs/ca-certificates.crt
 SH
 
-FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 LABEL org.opencontainers.image.source="https://github.com/bigsk1/derp-relay" \
       org.opencontainers.image.description="A self-hosted DERP relay with a WhatsUp-compatible relay map"
 COPY --from=build /out/derper /usr/local/bin/derper
